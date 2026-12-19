@@ -1,0 +1,18 @@
+# Ambiente de dev do módulo 3 com Node 22, sem depender do Node instalado no Windows.
+# Uso: docker compose up  ->  http://localhost:3000
+services:
+  app:
+    image: node:22-bookworm-slim       # mesma base do módulo 2 (Debian, compatível com tfjs)
+    working_dir: /app
+    volumes:
+      - .:/app                         # código do host: edição ao vivo
+      - node_modules:/app/node_modules # dependências isoladas no container
+    ports:
+      - "3000:3000"                    # app (browser-sync)
+      - "3001:3001"                    # painel do browser-sync (opcional)
+    environment:
+      - CHOKIDAR_USEPOLLING=true       # live-reload confiável no Docker Desktop/Windows
+    command: sh -c "npm install && npm start"
+
+volumes:
+  node_modules:
