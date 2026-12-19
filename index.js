@@ -1,4 +1,14 @@
-import tf from '@tensorflow/tfjs-node';
+import tf, { train } from '@tensorflow/tfjs-node';
+
+async function trainModel(){
+    const model = tf.sequential();
+
+    model.add(tf.layers.dense({inputShape: [7], unit: 80, activation: "relu"}));
+
+    model.add(tf.layers.dense({units:3, activation:"softmax"}))
+
+    model.compile({optimizer: "adam", loss: "categoricalCrossentropy", metrics: ["accuracy"]})
+}
 
 // Exemplo de pessoas para treino (cada pessoa com idade, cor e localização)
 // const pessoas = [
@@ -38,3 +48,5 @@ const outputYs = tf.tensor2d(tensorLabels)
 
 inputXs.print();
 outputYs.print();
+
+const models = trainModel(inputXs, outputYs)
