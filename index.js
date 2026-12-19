@@ -1,13 +1,24 @@
-import tf, { train } from '@tensorflow/tfjs-node';
+import tf from '@tensorflow/tfjs-node';
 
-async function trainModel(){
+async function trainModel(inputXs, outputYs){
     const model = tf.sequential();
 
-    model.add(tf.layers.dense({inputShape: [7], unit: 80, activation: "relu"}));
+    model.add(tf.layers.dense({inputShape: [7], units: 80, activation: "relu"}));
 
     model.add(tf.layers.dense({units:3, activation:"softmax"}))
 
     model.compile({optimizer: "adam", loss: "categoricalCrossentropy", metrics: ["accuracy"]})
+
+    await model.fit(inputXs, outputYs, {
+        verbose: 0,
+        epochs: 100,
+        shuffle: true,
+        callbacks: {
+            onEpochEnd: (epoch, log) => console.log(`Epoch ${epoch}:  loss = ${log.loss}`)
+        }
+    })
+
+    return model;
 }
 
 // Exemplo de pessoas para treino (cada pessoa com idade, cor e localização)
@@ -50,3 +61,4 @@ inputXs.print();
 outputYs.print();
 
 const models = trainModel(inputXs, outputYs)
+

@@ -17,4 +17,4 @@ RUN npm install
 COPY . .
 
 # 6. Comando executado quando o container inicia
-CMD ["node", "index.js"]
+CMD ["npm", "start"]
