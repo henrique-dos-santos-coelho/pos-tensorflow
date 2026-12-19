@@ -21,6 +21,14 @@ async function trainModel(inputXs, outputYs){
     return model;
 }
 
+async function predict(model, pessoa){
+    const tfInput = tf.tensor2d(pessoa);
+
+    const pred = model.predict(tfInput);
+    const predArray = await pred.array()
+    console.log(predArray)
+}
+
 // Exemplo de pessoas para treino (cada pessoa com idade, cor e localização)
 // const pessoas = [
 //     { nome: "Erick", idade: 30, cor: "azul", localizacao: "São Paulo" },
@@ -60,5 +68,10 @@ const outputYs = tf.tensor2d(tensorLabels)
 inputXs.print();
 outputYs.print();
 
-const models = trainModel(inputXs, outputYs)
+const model = await trainModel(inputXs, outputYs)
 
+const pessoa = { nome: "Zé", idade: 28, cor: "verde", localizacao: "Curitiba" }
+
+const pessoaTensorNormalizada = [[0.2, 0,0,1,0,0,1]]
+
+await predict(model, pessoaTensorNormalizada)
